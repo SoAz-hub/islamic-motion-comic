@@ -10,6 +10,7 @@ Menukar panel komik statik kepada video MP4 (menegak 1080×1920, 30 FPS) dengan 
 | `npm run dev` | Buka editor pratonton Remotion |
 | `npm run preview -- babak-06` | MP4 kecil untuk semakan pantas |
 | `npm run render -- babak-06` | MP4 kualiti penuh |
+| `npm run combine` | Gabungkan semua babak yang sudah dirender menjadi satu MP4 |
 | `npm run validate` | Semak gambar, dialog dan audio |
 | `npm run panels -- babak-06` | Ambil panel daripada halaman komik penuh |
 | `npm run tts -- babak-06` | Tunjuk anggaran kos suara (tiada kredit digunakan) |

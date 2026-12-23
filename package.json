@@ -10,6 +10,7 @@
     "dev": "npm run audio:sync && remotion studio src/index.ts",
     "preview": "tsx scripts/render.ts --preview",
     "render": "tsx scripts/render.ts",
+    "combine": "tsx scripts/combine.ts",
     "validate": "tsx scripts/validate.ts",
     "panels": "tsx scripts/panels.ts",
     "audio:sync": "tsx scripts/audio-sync.ts",
