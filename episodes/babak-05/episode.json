@@ -16,10 +16,10 @@
       "name": "Hikam",
       "color": "#7fd6a4",
       "voice": {
-        "provider": "vercel",
+        "provider": "elevenlabs",
         "voiceId": "J7ugyyiFOUHAEhlwZk7R",
         "voiceName": "Hadi",
-        "model": "elevenlabs/eleven-v4"
+        "model": "eleven_v4"
       }
     },
     {
@@ -27,10 +27,10 @@
       "name": "Najib",
       "color": "#e2b857",
       "voice": {
-        "provider": "vercel",
+        "provider": "elevenlabs",
         "voiceId": "EBcl5GsPmfWhi90pR47i",
         "voiceName": "Ijam",
-        "model": "elevenlabs/eleven-v4"
+        "model": "eleven_v4"
       }
     }
   ],
@@ -60,9 +60,9 @@
             "y": 0.5,
             "zoom": 1.05
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p01-01-hikam.mp3",
+          "audioDuration": 7.549,
+          "audioGainDb": 6.5
         }
       ]
     },
@@ -91,9 +91,9 @@
             "y": 0.4,
             "zoom": 1.15
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p02-01-najib.mp3",
+          "audioDuration": 6.191,
+          "audioGainDb": 2.1
         }
       ]
     },
@@ -122,9 +122,9 @@
             "y": 0.5,
             "zoom": 1.6
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p03-01-hikam.mp3",
+          "audioDuration": 4.833,
+          "audioGainDb": 4.6
         }
       ]
     },
@@ -153,9 +153,9 @@
             "y": 0.5,
             "zoom": 1.78
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p04-01-najib.mp3",
+          "audioDuration": 6.348,
+          "audioGainDb": 0.7
         }
       ]
     },
@@ -184,9 +184,9 @@
             "y": 0.5,
             "zoom": 2.2
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p05-01-hikam.mp3",
+          "audioDuration": 6.034,
+          "audioGainDb": 2.2
         }
       ]
     }

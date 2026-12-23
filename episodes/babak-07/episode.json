@@ -16,10 +16,10 @@
       "name": "Hikam",
       "color": "#7fd6a4",
       "voice": {
-        "provider": "vercel",
+        "provider": "elevenlabs",
         "voiceId": "J7ugyyiFOUHAEhlwZk7R",
         "voiceName": "Hadi",
-        "model": "elevenlabs/eleven-v4"
+        "model": "eleven_v4"
       }
     },
     {
@@ -27,10 +27,10 @@
       "name": "Najib",
       "color": "#e2b857",
       "voice": {
-        "provider": "vercel",
+        "provider": "elevenlabs",
         "voiceId": "EBcl5GsPmfWhi90pR47i",
         "voiceName": "Ijam",
-        "model": "elevenlabs/eleven-v4"
+        "model": "eleven_v4"
       }
     }
   ],
@@ -60,9 +60,9 @@
             "y": 0.45,
             "zoom": 1.1
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p01-01-hikam.mp3",
+          "audioDuration": 5.251,
+          "audioGainDb": 1.8
         }
       ]
     },
@@ -91,9 +91,9 @@
             "y": 0.45,
             "zoom": 1.1
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p02-01-najib.mp3",
+          "audioDuration": 7.889,
+          "audioGainDb": 0.9
         }
       ]
     },
@@ -122,9 +122,9 @@
             "y": 0.5,
             "zoom": 2.3
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p03-01-hikam.mp3",
+          "audioDuration": 3.082,
+          "audioGainDb": 0.8
         },
         {
           "id": "p03-02-najib",
@@ -135,9 +135,9 @@
             "y": 0.5,
             "zoom": 1.95
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p03-02-najib.mp3",
+          "audioDuration": 6.269,
+          "audioGainDb": 1.7
         }
       ]
     },
