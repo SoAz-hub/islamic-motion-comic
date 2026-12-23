@@ -16,10 +16,10 @@
       "name": "Hikam",
       "color": "#7fd6a4",
       "voice": {
-        "provider": "elevenlabs",
+        "provider": "vercel",
         "voiceId": "J7ugyyiFOUHAEhlwZk7R",
         "voiceName": "Hadi",
-        "model": "eleven_v4"
+        "model": "elevenlabs/eleven-v4"
       }
     },
     {
@@ -27,10 +27,10 @@
       "name": "Najib",
       "color": "#e2b857",
       "voice": {
-        "provider": "elevenlabs",
+        "provider": "vercel",
         "voiceId": "EBcl5GsPmfWhi90pR47i",
         "voiceName": "Ijam",
-        "model": "eleven_v4"
+        "model": "elevenlabs/eleven-v4"
       }
     }
   ],

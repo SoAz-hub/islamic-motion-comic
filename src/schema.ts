@@ -27,7 +27,7 @@ export const characterSchema = z.object({
   /** Warna nama dalam subtitle */
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   voice: z.object({
-    provider: z.enum(["elevenlabs", "fish"]),
+    provider: z.enum(["elevenlabs", "fish", "vercel"]),
     voiceId: z.string().min(1),
     voiceName: z.string(),
     model: z.string().min(1),

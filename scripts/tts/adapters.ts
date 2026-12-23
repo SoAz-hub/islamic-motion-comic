@@ -60,4 +60,28 @@ const fish: TtsAdapter = {
   },
 };
 
-export const adapters: Record<Character["voice"]["provider"], TtsAdapter> = {elevenlabs, fish};
+/** Vercel AI Gateway. Model ditulis penuh, contohnya elevenlabs/eleven-v4. */
+const vercel: TtsAdapter = {
+  name: "Vercel AI Gateway",
+  envKey: "AI_GATEWAY_API_KEY",
+  // Harga Eleven v4: USD 0.00008 setiap aksara.
+  estimate: (texts) => `kira-kira USD ${(characters(texts) * 0.00008).toFixed(3)} dengan Eleven v4`,
+  synthesize: async ({text, voice}, apiKey) => {
+    const response = await fetch("https://ai-gateway.vercel.sh/v4/ai/speech-model", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${apiKey}`,
+        "content-type": "application/json",
+        "ai-gateway-protocol-version": "0.0.1",
+        "ai-speech-model-specification-version": "4",
+        "ai-model-id": voice.model,
+      },
+      body: JSON.stringify({text, voice: voice.voiceId, outputFormat: "mp3"}),
+    });
+    const {audio} = (await (await check(response, "Vercel AI Gateway")).json()) as {audio?: string};
+    if (!audio) throw new Error("Vercel AI Gateway tidak memulangkan audio.");
+    return Buffer.from(audio, "base64");
+  },
+};
+
+export const adapters: Record<Character["voice"]["provider"], TtsAdapter> = {elevenlabs, fish, vercel};
