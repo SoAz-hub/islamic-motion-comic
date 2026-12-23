@@ -68,14 +68,7 @@
     },
     {
       "id": "panel-02",
-      "panel": "panel-02.jpg",
-      "crop": {
-        "page": "babak-05.jpeg",
-        "left": 440,
-        "top": 108,
-        "width": 368,
-        "height": 299
-      },
+      "panel": "panel-02-tulisan-baju.jpg",
       "camera": {
         "movement": "zoom-in",
         "zoom": 1.2
@@ -161,14 +154,7 @@
     },
     {
       "id": "panel-05",
-      "panel": "panel-05.jpg",
-      "crop": {
-        "page": "babak-05.jpeg",
-        "left": 56,
-        "top": 841,
-        "width": 752,
-        "height": 272
-      },
+      "panel": "panel-05-tulisan-baju.jpg",
       "camera": {
         "movement": "pan-right",
         "zoom": 2

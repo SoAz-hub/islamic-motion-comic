@@ -37,14 +37,7 @@
   "scenes": [
     {
       "id": "panel-01",
-      "panel": "panel-01.jpg",
-      "crop": {
-        "page": "babak-03.jpeg",
-        "left": 40,
-        "top": 87,
-        "width": 784,
-        "height": 254
-      },
+      "panel": "panel-01-tulisan-baju.jpg",
       "camera": {
         "movement": "pan-right",
         "zoom": 2
@@ -68,14 +61,7 @@
     },
     {
       "id": "panel-02",
-      "panel": "panel-02.jpg",
-      "crop": {
-        "page": "babak-03.jpeg",
-        "left": 40,
-        "top": 359,
-        "width": 785,
-        "height": 232
-      },
+      "panel": "panel-02-tulisan-baju.jpg",
       "camera": {
         "movement": "pan-right",
         "zoom": 1.8
@@ -99,14 +85,7 @@
     },
     {
       "id": "panel-03",
-      "panel": "panel-03.jpg",
-      "crop": {
-        "page": "babak-03.jpeg",
-        "left": 40,
-        "top": 615,
-        "width": 784,
-        "height": 234
-      },
+      "panel": "panel-03-tulisan-baju.jpg",
       "camera": {
         "movement": "pan-right",
         "zoom": 2.2
@@ -130,14 +109,7 @@
     },
     {
       "id": "panel-04",
-      "panel": "panel-04.jpg",
-      "crop": {
-        "page": "babak-03.jpeg",
-        "left": 40,
-        "top": 873,
-        "width": 784,
-        "height": 240
-      },
+      "panel": "panel-04-tulisan-baju.jpg",
       "camera": {
         "movement": "pan-right",
         "zoom": 2
