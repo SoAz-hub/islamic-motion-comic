@@ -20,17 +20,19 @@ export const TitleCard: React.FC<{episode: string; title: string; fadeOutAt: num
         justifyContent: "center",
         alignItems: "center",
         textAlign: "center",
+        padding: "0 80px",
       }}
     >
       <div style={{transform: `scale(${1 + frame * 0.0003})`, opacity: 1 - show(fadeOutAt, 0.4)}}>
-        <div style={{color: COLORS.gold, fontSize: 44, fontWeight: 600, letterSpacing: 6, opacity: show(4)}}>
+        <div style={{color: COLORS.gold, fontSize: 50, fontWeight: 600, letterSpacing: 6, opacity: show(4)}}>
           {episode}
         </div>
         <div style={{height: 3, width: 220 * show(10), background: COLORS.gold, margin: "26px auto 30px"}} />
         <div
           style={{
             color: COLORS.white,
-            fontSize: 98,
+            fontSize: 108,
+            textWrap: "balance",
             fontWeight: 700,
             lineHeight: 1.12,
             opacity: show(14),

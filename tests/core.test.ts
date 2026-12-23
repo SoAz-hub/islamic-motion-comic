@@ -5,7 +5,7 @@ import {readEpisode} from "../scripts/episodes";
 import {FPS, STAGE, WIDTH} from "../src/config";
 import {episodeSchema} from "../src/schema";
 import {boxAt, cameraKeys, MAX_SPEED, panelBox} from "../src/utils/camera";
-import {splitSubtitle, timeSubtitle} from "../src/utils/subtitles";
+import {MAX_CHARS, splitSubtitle, timeSubtitle} from "../src/utils/subtitles";
 import {buildTimeline} from "../src/utils/timeline";
 
 const episode = readEpisode("babak-06");
@@ -73,7 +73,7 @@ test("panel lebar memenuhi skrin apabila di-zoom, panel kecil kekal di tengah", 
   const wide = panelBox({x: 0, y: 0.5, zoom: 1.4}, 3);
   assert.equal(wide.left, 0);
   assert.ok(wide.left + wide.width >= WIDTH);
-  const small = panelBox({x: 0, y: 0.5, zoom: 1}, 1);
+  const small = panelBox({x: 0, y: 0.5, zoom: 1}, 0.5);
   assert.equal(small.left, (WIDTH - small.width) / 2);
   assert.equal(small.top, STAGE.top);
 });
@@ -82,7 +82,7 @@ test("subtitle tidak kehilangan perkataan", () => {
   for (const {text} of episode.scenes.flatMap((s) => s.dialogue)) {
     const parts = splitSubtitle(text);
     assert.equal(parts.join(" "), text);
-    parts.forEach((p) => assert.ok(p.length <= 84));
+    parts.forEach((p) => assert.ok(p.length <= MAX_CHARS));
     const timed = timeSubtitle(text, 100);
     assert.equal(timed[0]!.from, 0);
     assert.equal(timed.at(-1)!.to, 100);

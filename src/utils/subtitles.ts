@@ -1,4 +1,4 @@
-const MAX_CHARS = 84;
+export const MAX_CHARS = 60;
 
 /** Pecahkan ayat panjang pada tanda baca atau perkataan supaya subtitle tidak melebihi dua baris. */
 export const splitSubtitle = (text: string, max = MAX_CHARS): string[] => {

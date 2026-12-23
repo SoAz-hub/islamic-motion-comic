@@ -1,5 +1,5 @@
 import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
-import {COLORS} from "../config";
+import {COLORS, HEIGHT, SUBTITLE_TOP} from "../config";
 import type {Character} from "../schema";
 import {timeSubtitle} from "../utils/subtitles";
 
@@ -16,22 +16,22 @@ export const Subtitle: React.FC<{text: string; character: Character; duration: n
     extrapolateRight: "clamp",
   });
   return (
-    <AbsoluteFill style={{justifyContent: "flex-end", alignItems: "center", opacity}}>
+    <AbsoluteFill style={{opacity}}>
       <AbsoluteFill
         style={{
           top: "auto",
-          height: 330,
-          background: "linear-gradient(transparent, rgba(4,10,22,0.82) 48%, rgba(4,10,22,0.96))",
+          height: HEIGHT - SUBTITLE_TOP + 170,
+          background: "linear-gradient(transparent, rgba(4,10,22,0.88) 28%, rgba(4,10,22,0.96))",
         }}
       />
-      <div style={{position: "relative", textAlign: "center", width: 1500, height: 172}}>
-        <div style={{color: character.color, fontSize: 28, fontWeight: 600, letterSpacing: 1}}>
+      <div style={{position: "absolute", top: SUBTITLE_TOP, left: 80, right: 80, textAlign: "center"}}>
+        <div style={{color: character.color, fontSize: 36, fontWeight: 600, letterSpacing: 1}}>
           {character.name}
         </div>
         <div
           style={{
             color: COLORS.white,
-            fontSize: 42,
+            fontSize: 52,
             fontWeight: 500,
             lineHeight: 1.28,
             textWrap: "balance",

@@ -4,7 +4,7 @@ import {z} from "zod";
 export const poseSchema = z.object({
   x: z.number().min(0).max(1),
   y: z.number().min(0).max(1),
-  zoom: z.number().min(1).max(1.8),
+  zoom: z.number().min(1).max(3),
 });
 
 export const movementSchema = z.enum([
@@ -69,7 +69,7 @@ export const sceneSchema = z.object({
   camera: z.object({
     movement: movementSchema,
     /** Zoom paling dekat bagi gerakan asas panel */
-    zoom: z.number().min(1).max(1.8).default(1.2),
+    zoom: z.number().min(1).max(3).default(1.2),
   }),
   transition: transitionSchema.default("fade"),
   /** Tempoh minimum panel (saat). Tempoh sebenar mengikut audio. */

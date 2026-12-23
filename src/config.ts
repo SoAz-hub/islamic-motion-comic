@@ -1,9 +1,13 @@
 export const FPS = 30;
-export const WIDTH = 1920;
-export const HEIGHT = 1080;
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
 
-/** Kawasan panel. Ruang di bawahnya dikhaskan untuk subtitle. */
-export const STAGE = {left: 40, top: 32, width: 1840, height: 880};
+/**
+ * Format menegak 9:16 untuk telefon. Panel memenuhi lebar skrin.
+ * Bahagian atas dan bawah dikosongkan untuk butang TikTok, Reels dan Shorts.
+ */
+export const STAGE = {left: 0, top: 130, width: 1080, height: 1335};
+export const SUBTITLE_TOP = 1482;
 
 /** Semua nilai dalam saat */
 export const TIMING = {

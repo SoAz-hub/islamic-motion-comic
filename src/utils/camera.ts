@@ -46,11 +46,11 @@ export const panelBox = (pose: Pose, aspect: number): Box => {
 /** Kelajuan maksimum supaya penonton tidak pening (piksel sebingkai). */
 export const MAX_SPEED = 20;
 
-/** Pergerakan jauh diberi lebih masa, antara 1.4 hingga 2.5 saat. */
+/** Pergerakan jauh diberi lebih masa, antara 1.4 hingga 3 saat. */
 const travelFrames = (from: Box, to: Box) => {
   const distance = Math.max(...(["left", "top", "width"] as const).map((k) => Math.abs(to[k] - from[k])));
   // Kelajuan puncak lengkung sinus ialah pi/2 kali kelajuan purata.
-  return Math.ceil(Math.min(2.5 * FPS, Math.max(1.4 * FPS, (distance * Math.PI) / 2 / MAX_SPEED)));
+  return Math.ceil(Math.min(3 * FPS, Math.max(1.4 * FPS, (distance * Math.PI) / 2 / MAX_SPEED)));
 };
 
 /**

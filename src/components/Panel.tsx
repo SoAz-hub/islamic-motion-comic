@@ -20,10 +20,10 @@ export const Panel: React.FC<{timed: TimedScene; src: string}> = ({timed, src}) 
         src={src}
         style={{
           position: "absolute",
-          width: 480,
-          height: 270,
-          left: 720,
-          top: 405,
+          width: 270,
+          height: 480,
+          left: 405,
+          top: 720,
           objectFit: "cover",
           filter: "blur(9px) brightness(0.5) saturate(0.85)",
           transform: `translateX(${offset * 0.12}px) scale(${4.5 + box.width / 6000})`,

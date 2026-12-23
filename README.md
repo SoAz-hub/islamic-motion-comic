@@ -1,6 +1,6 @@
 # AI Islamic Motion Comic
 
-Menukar panel komik statik kepada video MP4 (1920×1080, 30 FPS) dengan gerakan kamera, suara, subtitle dan muzik latar. Ilustrasi asal tidak dijana semula.
+Menukar panel komik statik kepada video MP4 (menegak 1080×1920, 30 FPS) dengan gerakan kamera, suara, subtitle dan muzik latar. Ilustrasi asal tidak dijana semula.
 
 ## Arahan
 
