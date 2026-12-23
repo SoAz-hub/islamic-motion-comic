@@ -121,7 +121,10 @@
             "x": 0.5,
             "y": 0.25,
             "zoom": 1.3
-          }
+          },
+          "audioFile": "p03-01-najib.mp3",
+          "audioDuration": 9.953,
+          "audioGainDb": 2.3
         }
       ]
     },
