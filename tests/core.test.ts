@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {afterEach, test} from "node:test";
+import sharp from "sharp";
 import {adapters} from "../scripts/tts/adapters";
 import {readEpisode} from "../scripts/episodes";
 import {FPS, STAGE, WIDTH} from "../src/config";
@@ -10,6 +11,14 @@ import {buildTimeline} from "../src/utils/timeline";
 
 const episode = readEpisode("babak-06");
 const timeline = buildTimeline(episode);
+const aspects = new Map(
+  await Promise.all(
+    episode.scenes.map(async ({panel}) => {
+      const {width, height} = await sharp(`episodes/babak-06/panels/${panel}`).metadata();
+      return [panel, width! / height!] as const;
+    }),
+  ),
+);
 
 test("dialog tidak pernah bertindih dan mempunyai ruang penuh untuk audio", () => {
   const lines = timeline.scenes.flatMap((s) => s.lines.map((l) => ({...l, at: s.start + l.start})));
@@ -39,8 +48,7 @@ test("tempoh video berubah mengikut audio sebenar", () => {
 
 test("kamera bergerak perlahan dan tidak berhenti mengejut", () => {
   for (const scene of timeline.scenes) {
-    const {width, height} = scene.scene.crop!;
-    const keys = cameraKeys(scene, width / height);
+    const keys = cameraKeys(scene, aspects.get(scene.scene.panel)!);
     for (const k of ["left", "top", "width"] as const) {
       const at = Array.from({length: scene.duration}, (_, f) => boxAt(keys, f)[k]);
       const speed = at.slice(1).map((v, i) => v - at[i]!);
@@ -60,8 +68,7 @@ test("kamera bergerak perlahan dan tidak berhenti mengejut", () => {
 
 test("kamera sempat sampai sebelum dialog tamat", () => {
   for (const scene of timeline.scenes) {
-    const {width, height} = scene.scene.crop!;
-    const frames = cameraKeys(scene, width / height).map((k) => k.frame);
+    const frames = cameraKeys(scene, aspects.get(scene.scene.panel)!).map((k) => k.frame);
     frames
       .slice(1)
       .forEach((f, i) => assert.ok(f > frames[i]!, `${scene.scene.id}: masa kamera tidak menaik`));
