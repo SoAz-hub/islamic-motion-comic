@@ -59,7 +59,10 @@
             "x": 0.45,
             "y": 0.25,
             "zoom": 1.3
-          }
+          },
+          "audioFile": "p01-01-najib.mp3",
+          "audioDuration": 5.329,
+          "audioGainDb": 0.6
         }
       ]
     },
@@ -87,7 +90,10 @@
             "x": 0.5,
             "y": 0.3,
             "zoom": 1.3
-          }
+          },
+          "audioFile": "p02-01-hikam.mp3",
+          "audioDuration": 3.474,
+          "audioGainDb": 6.1
         }
       ]
     },
@@ -143,7 +149,10 @@
             "x": 0.5,
             "y": 0.25,
             "zoom": 1.3
-          }
+          },
+          "audioFile": "p04-01-hikam.mp3",
+          "audioDuration": 6.531,
+          "audioGainDb": 4.5
         }
       ]
     }
