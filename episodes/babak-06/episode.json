@@ -61,14 +61,7 @@
     },
     {
       "id": "panel-02",
-      "panel": "panel-02.jpg",
-      "crop": {
-        "page": "babak-06.jpeg",
-        "left": 467,
-        "top": 115,
-        "width": 359,
-        "height": 354
-      },
+      "panel": "panel-02-tulisan-baju.jpg",
       "camera": {
         "movement": "zoom-in",
         "zoom": 1.25
@@ -118,14 +111,7 @@
     },
     {
       "id": "panel-03",
-      "panel": "panel-03.jpg",
-      "crop": {
-        "page": "babak-06.jpeg",
-        "left": 38,
-        "top": 484,
-        "width": 788,
-        "height": 258
-      },
+      "panel": "panel-03-tulisan-baju.jpg",
       "camera": {
         "movement": "pan-right",
         "zoom": 2.2
@@ -162,14 +148,7 @@
     },
     {
       "id": "panel-04",
-      "panel": "panel-04.jpg",
-      "crop": {
-        "page": "babak-06.jpeg",
-        "left": 38,
-        "top": 757,
-        "width": 371,
-        "height": 357
-      },
+      "panel": "panel-04-tulisan-baju.jpg",
       "camera": {
         "movement": "zoom-in",
         "zoom": 1.25
