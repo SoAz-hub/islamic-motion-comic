@@ -1,4 +1,5 @@
 import {existsSync, globSync, mkdirSync, rmSync, statSync} from "node:fs";
+import {availableParallelism} from "node:os";
 import {join} from "node:path";
 import {bundle} from "@remotion/bundler";
 import {ensureBrowser, renderMedia, selectComposition} from "@remotion/renderer";
@@ -52,6 +53,10 @@ run(async () => {
         browserExecutable,
         outputLocation: raw,
         codec: "h264",
+        // Warna standard HD supaya kelihatan sama dalam semua pemain dan media sosial.
+        colorSpace: "bt709",
+        pixelFormat: "yuv420p",
+        concurrency: availableParallelism(),
         crf: preview ? 28 : 18,
         scale: preview ? 0.5 : 1,
         jpegQuality: preview ? 75 : 92,
