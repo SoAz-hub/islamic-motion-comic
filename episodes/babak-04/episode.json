@@ -91,9 +91,9 @@
             "y": 0.35,
             "zoom": 1.12
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p02-01-najib.mp3",
+          "audioDuration": 9.404,
+          "audioGainDb": 0.3
         }
       ]
     },
@@ -153,9 +153,9 @@
             "y": 0.3,
             "zoom": 1.1
           },
-          "audioFile": null,
-          "audioDuration": null,
-          "audioGainDb": 0
+          "audioFile": "p04-01-najib.mp3",
+          "audioDuration": 8.908,
+          "audioGainDb": 0.4
         }
       ]
     }
