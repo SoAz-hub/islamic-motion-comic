@@ -1,0 +1,151 @@
+{
+  "id": "babak-01",
+  "episode": "Babak 1",
+  "title": "Perbualan di Kafe",
+  "music": {
+    "file": "ambient-tenang.mp3",
+    "volume": 0.2
+  },
+  "transitionSfx": {
+    "file": "whoosh-lembut.mp3",
+    "volume": 0.2
+  },
+  "characters": [
+    {
+      "id": "hikam",
+      "name": "Hikam",
+      "color": "#7fd6a4",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "J7ugyyiFOUHAEhlwZk7R",
+        "voiceName": "Hadi",
+        "model": "eleven_v4"
+      }
+    },
+    {
+      "id": "najib",
+      "name": "Najib",
+      "color": "#e2b857",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "EBcl5GsPmfWhi90pR47i",
+        "voiceName": "Ijam",
+        "model": "eleven_v4"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "panel-01",
+      "panel": "panel-01.jpg",
+      "crop": {
+        "page": "babak-01.jpeg",
+        "left": 38,
+        "top": 123,
+        "width": 384,
+        "height": 474
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p01-01-najib",
+          "character": "najib",
+          "text": "Hikam, kau perasan tak sekarang ni macam-macam perkara berlaku dalam kalangan mahasiswa kita?",
+          "focus": {
+            "x": 0.45,
+            "y": 0.25,
+            "zoom": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "panel": "panel-02.jpg",
+      "crop": {
+        "page": "babak-01.jpeg",
+        "left": 442,
+        "top": 123,
+        "width": 383,
+        "height": 474
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p02-01-hikam",
+          "character": "hikam",
+          "text": "Perkara apa? Pasal akademik ke, persatuan?",
+          "focus": {
+            "x": 0.5,
+            "y": 0.3,
+            "zoom": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "panel": "panel-03.jpg",
+      "crop": {
+        "page": "babak-01.jpeg",
+        "left": 38,
+        "top": 617,
+        "width": 384,
+        "height": 496
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p03-01-najib",
+          "character": "najib",
+          "text": "Bukan. Aku tengok isu pergaulan, hiburan yang melampaui batas dan cara kita berinteraksi sesama lelaki dengan perempuan semakin kurang diberi perhatian.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.25,
+            "zoom": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "panel": "panel-04.jpg",
+      "crop": {
+        "page": "babak-01.jpeg",
+        "left": 442,
+        "top": 617,
+        "width": 383,
+        "height": 496
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p04-01-hikam",
+          "character": "hikam",
+          "text": "Betul juga. Kadang-kadang perkara yang dulu kita anggap tak sesuai, sekarang dah dianggap biasa.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.25,
+            "zoom": 1.3
+          }
+        }
+      ]
+    }
+  ]
+}
