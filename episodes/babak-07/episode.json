@@ -143,14 +143,7 @@
     },
     {
       "id": "panel-04",
-      "panel": "panel-04.jpg",
-      "crop": {
-        "page": "babak-07.jpeg",
-        "left": 39,
-        "top": 684,
-        "width": 786,
-        "height": 429
-      },
+      "panel": "panel-04-alamat-baharu.jpg",
       "camera": {
         "movement": "zoom-in",
         "zoom": 1.5
