@@ -1,0 +1,42 @@
+name: Render MP4
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Nama folder episod, contohnya babak-06"
+        required: true
+        default: babak-06
+      quality:
+        description: "Kualiti video"
+        type: choice
+        options: [penuh, preview]
+        default: penuh
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Render
+        env:
+          EPISODE: ${{ inputs.episode }}
+          SCRIPT: ${{ inputs.quality == 'preview' && 'preview' || 'render' }}
+        run: npm run "$SCRIPT" -- "$EPISODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.episode }}
+          path: renders/*.mp4
+          if-no-files-found: error
+          retention-days: 30
