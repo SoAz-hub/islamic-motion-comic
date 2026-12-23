@@ -1,0 +1,194 @@
+{
+  "id": "babak-05",
+  "episode": "Babak 5",
+  "title": "Bermula dengan Diri Sendiri",
+  "music": {
+    "file": "ambient-tenang.mp3",
+    "volume": 0.2
+  },
+  "transitionSfx": {
+    "file": "whoosh-lembut.mp3",
+    "volume": 0.2
+  },
+  "characters": [
+    {
+      "id": "hikam",
+      "name": "Hikam",
+      "color": "#7fd6a4",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "J7ugyyiFOUHAEhlwZk7R",
+        "voiceName": "Hadi",
+        "model": "eleven_v4"
+      }
+    },
+    {
+      "id": "najib",
+      "name": "Najib",
+      "color": "#e2b857",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "EBcl5GsPmfWhi90pR47i",
+        "voiceName": "Ijam",
+        "model": "eleven_v4"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "panel-01",
+      "panel": "panel-01.jpg",
+      "crop": {
+        "page": "babak-05.jpeg",
+        "left": 56,
+        "top": 108,
+        "width": 368,
+        "height": 299
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p01-01-hikam",
+          "character": "hikam",
+          "text": "Aku faham sekarang. Hisbah bukan sekadar mencari kesalahan orang lain, tetapi membina masyarakat yang lebih baik.",
+          "focus": {
+            "x": 0.47,
+            "y": 0.5,
+            "zoom": 1.05
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "panel": "panel-02.jpg",
+      "crop": {
+        "page": "babak-05.jpeg",
+        "left": 440,
+        "top": 108,
+        "width": 368,
+        "height": 299
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p02-01-najib",
+          "character": "najib",
+          "text": "Betul. Sebelum kita menegur orang lain, kita juga perlu bermuhasabah dan memperbaiki diri.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.4,
+            "zoom": 1.15
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "panel": "panel-03.jpg",
+      "crop": {
+        "page": "babak-05.jpeg",
+        "left": 56,
+        "top": 423,
+        "width": 752,
+        "height": 192
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 1.8
+      },
+      "transition": "slide-up",
+      "dialogue": [
+        {
+          "id": "p03-01-hikam",
+          "character": "hikam",
+          "text": "Jadi, jangan tunggu orang lain berubah untuk kita mula melakukan kebaikan.",
+          "focus": {
+            "x": 0.49,
+            "y": 0.5,
+            "zoom": 1.6
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "panel": "panel-04.jpg",
+      "crop": {
+        "page": "babak-05.jpeg",
+        "left": 62,
+        "top": 631,
+        "width": 746,
+        "height": 193
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 1.8
+      },
+      "transition": "slide-up",
+      "dialogue": [
+        {
+          "id": "p04-01-najib",
+          "character": "najib",
+          "text": "Tepat sekali! Kerana masyarakat yang baik bermula daripada individu yang mempunyai kesedaran.",
+          "focus": {
+            "x": 0.29,
+            "y": 0.5,
+            "zoom": 1.78
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-05",
+      "panel": "panel-05.jpg",
+      "crop": {
+        "page": "babak-05.jpeg",
+        "left": 56,
+        "top": 841,
+        "width": 752,
+        "height": 272
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p05-01-hikam",
+          "character": "hikam",
+          "text": "Amar makruf, nahi mungkar. Bukan sekadar slogan, tetapi tanggungjawab bersama!",
+          "focus": {
+            "x": 0.72,
+            "y": 0.5,
+            "zoom": 2.2
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    }
+  ]
+}

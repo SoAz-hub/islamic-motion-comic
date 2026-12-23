@@ -1,0 +1,163 @@
+{
+  "id": "babak-07",
+  "episode": "Babak 7",
+  "title": "Seruan Penyertaan",
+  "music": {
+    "file": "ambient-tenang.mp3",
+    "volume": 0.2
+  },
+  "transitionSfx": {
+    "file": "whoosh-lembut.mp3",
+    "volume": 0.2
+  },
+  "characters": [
+    {
+      "id": "hikam",
+      "name": "Hikam",
+      "color": "#7fd6a4",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "J7ugyyiFOUHAEhlwZk7R",
+        "voiceName": "Hadi",
+        "model": "eleven_v4"
+      }
+    },
+    {
+      "id": "najib",
+      "name": "Najib",
+      "color": "#e2b857",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "EBcl5GsPmfWhi90pR47i",
+        "voiceName": "Ijam",
+        "model": "eleven_v4"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "panel-01",
+      "panel": "panel-01.jpg",
+      "crop": {
+        "page": "babak-07.jpeg",
+        "left": 39,
+        "top": 107,
+        "width": 385,
+        "height": 295
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p01-01-hikam",
+          "character": "hikam",
+          "text": "Jadi, apa tunggu lagi? Jom kita sama-sama sertai Kempen Hisbah Buddies!",
+          "focus": {
+            "x": 0.45,
+            "y": 0.45,
+            "zoom": 1.1
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "panel": "panel-02.jpg",
+      "crop": {
+        "page": "babak-07.jpeg",
+        "left": 440,
+        "top": 107,
+        "width": 385,
+        "height": 295
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p02-01-najib",
+          "character": "najib",
+          "text": "Ayuh! Jadilah sahabat yang bukan sekadar hadir dalam kehidupan seseorang, tetapi turut membawa mereka ke arah kebaikan.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.45,
+            "zoom": 1.1
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "panel": "panel-03.jpg",
+      "crop": {
+        "page": "babak-07.jpeg",
+        "left": 39,
+        "top": 421,
+        "width": 786,
+        "height": 244
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 2
+      },
+      "transition": "slide-up",
+      "dialogue": [
+        {
+          "id": "p03-01-hikam",
+          "character": "hikam",
+          "text": "Kita jaga sahabat, sahabat jaga kita!",
+          "focus": {
+            "x": 0.285,
+            "y": 0.5,
+            "zoom": 2.3
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        },
+        {
+          "id": "p03-02-najib",
+          "character": "najib",
+          "text": "Ingat, perubahan bermula daripada diri sendiri dan diteruskan bersama sahabat di sekeliling kita.",
+          "focus": {
+            "x": 0.71,
+            "y": 0.5,
+            "zoom": 1.95
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "panel": "panel-04.jpg",
+      "crop": {
+        "page": "babak-07.jpeg",
+        "left": 39,
+        "top": 684,
+        "width": 786,
+        "height": 429
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.5
+      },
+      "transition": "zoom-blur",
+      "minDuration": 8,
+      "dialogue": []
+    }
+  ]
+}

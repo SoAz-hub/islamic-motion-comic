@@ -1,0 +1,163 @@
+{
+  "id": "babak-04",
+  "episode": "Babak 4",
+  "title": "Siapa Bertanggungjawab?",
+  "music": {
+    "file": "ambient-tenang.mp3",
+    "volume": 0.2
+  },
+  "transitionSfx": {
+    "file": "whoosh-lembut.mp3",
+    "volume": 0.2
+  },
+  "characters": [
+    {
+      "id": "hikam",
+      "name": "Hikam",
+      "color": "#7fd6a4",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "J7ugyyiFOUHAEhlwZk7R",
+        "voiceName": "Hadi",
+        "model": "eleven_v4"
+      }
+    },
+    {
+      "id": "najib",
+      "name": "Najib",
+      "color": "#e2b857",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "EBcl5GsPmfWhi90pR47i",
+        "voiceName": "Ijam",
+        "model": "eleven_v4"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "panel-01",
+      "panel": "panel-01.jpg",
+      "crop": {
+        "page": "babak-04.jpeg",
+        "left": 39,
+        "top": 137,
+        "width": 382,
+        "height": 460
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p01-01-hikam",
+          "character": "hikam",
+          "text": "Tapi Najib, bukankah tugas menegur ni tanggungjawab pihak berautoriti sahaja?",
+          "focus": {
+            "x": 0.45,
+            "y": 0.35,
+            "zoom": 1.15
+          },
+          "audioFile": "p01-01-hikam.mp3",
+          "audioDuration": 4.911,
+          "audioGainDb": 5.6
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "panel": "panel-02.jpg",
+      "crop": {
+        "page": "babak-04.jpeg",
+        "left": 442,
+        "top": 137,
+        "width": 382,
+        "height": 454
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p02-01-najib",
+          "character": "najib",
+          "text": "Bukan. Hisbah bukan tanggungjawab individu tertentu sahaja. Setiap Muslim mempunyai tanggungjawab mengikut kemampuan dan kedudukan masing-masing.",
+          "focus": {
+            "x": 0.55,
+            "y": 0.35,
+            "zoom": 1.12
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "panel": "panel-03.jpg",
+      "crop": {
+        "page": "babak-04.jpeg",
+        "left": 39,
+        "top": 619,
+        "width": 382,
+        "height": 494
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p03-01-hikam",
+          "character": "hikam",
+          "text": "Maksudnya, pihak kepimpinan, persatuan dan mahasiswa sendiri perlu memainkan peranan?",
+          "focus": {
+            "x": 0.45,
+            "y": 0.35,
+            "zoom": 1.15
+          },
+          "audioFile": "p03-01-hikam.mp3",
+          "audioDuration": 5.721,
+          "audioGainDb": 4.6
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "panel": "panel-04.jpg",
+      "crop": {
+        "page": "babak-04.jpeg",
+        "left": 442,
+        "top": 619,
+        "width": 382,
+        "height": 488
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p04-01-najib",
+          "character": "najib",
+          "text": "Tepat! Pihak berautoriti perlu mengambil cakna, manakala mahasiswa pula perlu mempunyai kesedaran untuk menjaga diri dan masyarakat.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.3,
+            "zoom": 1.1
+          },
+          "audioFile": null,
+          "audioDuration": null,
+          "audioGainDb": 0
+        }
+      ]
+    }
+  ]
+}

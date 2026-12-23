@@ -1,0 +1,163 @@
+{
+  "id": "babak-03",
+  "episode": "Babak 3",
+  "title": "Isu Hiburan dan Pergaulan",
+  "music": {
+    "file": "ambient-tenang.mp3",
+    "volume": 0.2
+  },
+  "transitionSfx": {
+    "file": "whoosh-lembut.mp3",
+    "volume": 0.2
+  },
+  "characters": [
+    {
+      "id": "hikam",
+      "name": "Hikam",
+      "color": "#7fd6a4",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "J7ugyyiFOUHAEhlwZk7R",
+        "voiceName": "Hadi",
+        "model": "eleven_v4"
+      }
+    },
+    {
+      "id": "najib",
+      "name": "Najib",
+      "color": "#e2b857",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "EBcl5GsPmfWhi90pR47i",
+        "voiceName": "Ijam",
+        "model": "eleven_v4"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "panel-01",
+      "panel": "panel-01.jpg",
+      "crop": {
+        "page": "babak-03.jpeg",
+        "left": 40,
+        "top": 87,
+        "width": 784,
+        "height": 254
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p01-01-hikam",
+          "character": "hikam",
+          "text": "Contohnya macam isu konsert dan hiburan yang melampaui batas dalam kalangan mahasiswa?",
+          "focus": {
+            "x": 0.39,
+            "y": 0.5,
+            "zoom": 2.05
+          },
+          "audioFile": "p01-01-hikam.mp3",
+          "audioDuration": 5.642,
+          "audioGainDb": 5.9
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "panel": "panel-02.jpg",
+      "crop": {
+        "page": "babak-03.jpeg",
+        "left": 40,
+        "top": 359,
+        "width": 785,
+        "height": 232
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 1.8
+      },
+      "transition": "slide-up",
+      "dialogue": [
+        {
+          "id": "p02-01-najib",
+          "character": "najib",
+          "text": "Tepat. Hiburan bukanlah sesuatu yang semestinya salah, tetapi perlu ada batas dan panduan syarak.",
+          "focus": {
+            "x": 0.64,
+            "y": 0.5,
+            "zoom": 1.85
+          },
+          "audioFile": "p02-01-najib.mp3",
+          "audioDuration": 7.079,
+          "audioGainDb": 0.3
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "panel": "panel-03.jpg",
+      "crop": {
+        "page": "babak-03.jpeg",
+        "left": 40,
+        "top": 615,
+        "width": 784,
+        "height": 234
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 2.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p03-01-hikam",
+          "character": "hikam",
+          "text": "Jadi, kita tak boleh hanya melihat dan membiarkan perkara ini berlaku?",
+          "focus": {
+            "x": 0.315,
+            "y": 0.5,
+            "zoom": 2.3
+          },
+          "audioFile": "p03-01-hikam.mp3",
+          "audioDuration": 4.441,
+          "audioGainDb": 5.1
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "panel": "panel-04.jpg",
+      "crop": {
+        "page": "babak-03.jpeg",
+        "left": 40,
+        "top": 873,
+        "width": 784,
+        "height": 240
+      },
+      "camera": {
+        "movement": "pan-right",
+        "zoom": 2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p04-01-najib",
+          "character": "najib",
+          "text": "Betul. Lebih-lebih lagi apabila kita sendiri mempunyai tanggungjawab sebagai mahasiswa Muslim di bumi Mesir.",
+          "focus": {
+            "x": 0.705,
+            "y": 0.5,
+            "zoom": 2.1
+          },
+          "audioFile": "p04-01-najib.mp3",
+          "audioDuration": 7.158,
+          "audioGainDb": 2.4
+        }
+      ]
+    }
+  ]
+}

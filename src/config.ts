@@ -11,7 +11,7 @@ export const SUBTITLE_TOP = 1482;
 
 /** Semua nilai dalam saat */
 export const TIMING = {
-  title: 3,
+  title: 3.5,
   transition: 0.7,
   /** Jeda sebelum dialog pertama, selepas transisi */
   leadIn: 0.5,

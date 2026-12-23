@@ -1,0 +1,177 @@
+{
+  "id": "babak-02",
+  "episode": "Babak 2",
+  "title": "Apa Itu Hisbah?",
+  "music": {
+    "file": "ambient-tenang.mp3",
+    "volume": 0.2
+  },
+  "transitionSfx": {
+    "file": "whoosh-lembut.mp3",
+    "volume": 0.2
+  },
+  "characters": [
+    {
+      "id": "hikam",
+      "name": "Hikam",
+      "color": "#7fd6a4",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "J7ugyyiFOUHAEhlwZk7R",
+        "voiceName": "Hadi",
+        "model": "eleven_v4"
+      }
+    },
+    {
+      "id": "najib",
+      "name": "Najib",
+      "color": "#e2b857",
+      "voice": {
+        "provider": "elevenlabs",
+        "voiceId": "EBcl5GsPmfWhi90pR47i",
+        "voiceName": "Ijam",
+        "model": "eleven_v4"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "panel-01",
+      "panel": "panel-01.jpg",
+      "crop": {
+        "page": "babak-02.jpeg",
+        "left": 39,
+        "top": 135,
+        "width": 382,
+        "height": 456
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p01-01-najib",
+          "character": "najib",
+          "text": "Sebab itulah pentingnya Hisbah.",
+          "focus": {
+            "x": 0.42,
+            "y": 0.3,
+            "zoom": 1.1
+          },
+          "audioFile": "p01-01-najib.mp3",
+          "audioDuration": 2.508,
+          "audioGainDb": 1.9
+        }
+      ]
+    },
+    {
+      "id": "panel-02",
+      "panel": "panel-02.jpg",
+      "crop": {
+        "page": "babak-02.jpeg",
+        "left": 444,
+        "top": 135,
+        "width": 381,
+        "height": 456
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p02-01-hikam",
+          "character": "hikam",
+          "text": "Hisbah? Apa sebenarnya maksud Hisbah?",
+          "focus": {
+            "x": 0.58,
+            "y": 0.35,
+            "zoom": 1.15
+          },
+          "audioFile": "p02-01-hikam.mp3",
+          "audioDuration": 3.082,
+          "audioGainDb": 5.4
+        }
+      ]
+    },
+    {
+      "id": "panel-03",
+      "panel": "panel-03.jpg",
+      "crop": {
+        "page": "babak-02.jpeg",
+        "left": 39,
+        "top": 623,
+        "width": 381,
+        "height": 491
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "fade",
+      "dialogue": [
+        {
+          "id": "p03-01-najib",
+          "character": "najib",
+          "text": "Hisbah ialah usaha mengajak kepada kebaikan, amar makruf, dan mencegah kemungkaran, nahi mungkar.",
+          "subtitle": "Hisbah ialah usaha mengajak kepada kebaikan (amar makruf) dan mencegah kemungkaran (nahi mungkar).",
+          "focus": {
+            "x": 0.52,
+            "y": 0.25,
+            "zoom": 1.1
+          },
+          "audioFile": "p03-01-najib.mp3",
+          "audioDuration": 7.158,
+          "audioGainDb": 1.5
+        }
+      ]
+    },
+    {
+      "id": "panel-04",
+      "panel": "panel-04.jpg",
+      "crop": {
+        "page": "babak-02.jpeg",
+        "left": 443,
+        "top": 623,
+        "width": 382,
+        "height": 491
+      },
+      "camera": {
+        "movement": "zoom-in",
+        "zoom": 1.2
+      },
+      "transition": "slide-left",
+      "dialogue": [
+        {
+          "id": "p04-01-hikam",
+          "character": "hikam",
+          "text": "Maksudnya, kita kena tegur setiap kesalahan yang kita nampak?",
+          "focus": {
+            "x": 0.45,
+            "y": 0.25,
+            "zoom": 1.13
+          },
+          "audioFile": "p04-01-hikam.mp3",
+          "audioDuration": 3.631,
+          "audioGainDb": 3.8
+        },
+        {
+          "id": "p04-02-najib",
+          "character": "najib",
+          "text": "Ya, tetapi bukan dengan cara menghukum atau memalukan orang. Kena ada ilmu, hikmah dan adab.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.8,
+            "zoom": 1.13
+          },
+          "audioFile": "p04-02-najib.mp3",
+          "audioDuration": 7.158,
+          "audioGainDb": 1
+        }
+      ]
+    }
+  ]
+}

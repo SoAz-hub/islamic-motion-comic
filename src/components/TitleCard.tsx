@@ -1,6 +1,11 @@
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from "remotion";
-import {COLORS, FPS} from "../config";
+import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from "remotion";
+import {COLORS, FPS, WIDTH} from "../config";
 
+const COVER = "intro/cover.jpeg";
+const COVER_TOP = 60;
+const COVER_HEIGHT = (WIDTH * 4) / 3;
+
+/** Intro: gambar muka depan komik, dengan nama babak di bawahnya. */
 export const TitleCard: React.FC<{episode: string; title: string; fadeOutAt: number}> = ({
   episode,
   title,
@@ -13,30 +18,58 @@ export const TitleCard: React.FC<{episode: string; title: string; fadeOutAt: num
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
+  const cover = staticFile(COVER);
+  // Tepi atas dan bawah muka depan dileburkan ke dalam latar.
+  const mask = "linear-gradient(to bottom, transparent 0, black 5%, black 95%, transparent 100%)";
   return (
-    <AbsoluteFill
-      style={{
-        background: `radial-gradient(circle at 50% 45%, ${COLORS.deepBlue}, ${COLORS.navy} 70%)`,
-        justifyContent: "center",
-        alignItems: "center",
-        textAlign: "center",
-        padding: "0 80px",
-      }}
-    >
-      <div style={{transform: `scale(${1 + frame * 0.0003})`, opacity: 1 - show(fadeOutAt, 0.4)}}>
-        <div style={{color: COLORS.gold, fontSize: 50, fontWeight: 600, letterSpacing: 6, opacity: show(4)}}>
+    <AbsoluteFill style={{backgroundColor: COLORS.navy, overflow: "hidden"}}>
+      <Img
+        src={cover}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          filter: "blur(36px) brightness(0.4)",
+          transform: "scale(1.15)",
+        }}
+      />
+      <Img
+        src={cover}
+        style={{
+          position: "absolute",
+          left: 0,
+          top: COVER_TOP,
+          width: WIDTH,
+          height: COVER_HEIGHT,
+          maskImage: mask,
+          transform: `scale(${1 + frame * 0.0003})`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: COVER_TOP + COVER_HEIGHT + 14,
+          left: 70,
+          right: 70,
+          textAlign: "center",
+          opacity: 1 - show(fadeOutAt, 0.4),
+        }}
+      >
+        <div style={{color: COLORS.gold, fontSize: 46, fontWeight: 600, letterSpacing: 5, opacity: show(6)}}>
           {episode}
         </div>
-        <div style={{height: 3, width: 220 * show(10), background: COLORS.gold, margin: "26px auto 30px"}} />
+        <div style={{height: 3, width: 200 * show(12), background: COLORS.gold, margin: "12px auto 14px"}} />
         <div
           style={{
             color: COLORS.white,
-            fontSize: 108,
+            fontSize: 72,
             textWrap: "balance",
             fontWeight: 700,
             lineHeight: 1.12,
-            opacity: show(14),
-            transform: `translateY(${(1 - show(14)) * 24}px)`,
+            opacity: show(16),
+            transform: `translateY(${(1 - show(16)) * 24}px)`,
           }}
         >
           {title}
