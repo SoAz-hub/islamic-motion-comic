@@ -37,14 +37,7 @@
   "scenes": [
     {
       "id": "panel-01",
-      "panel": "panel-01.jpg",
-      "crop": {
-        "page": "babak-06.jpeg",
-        "left": 38,
-        "top": 115,
-        "width": 414,
-        "height": 354
-      },
+      "panel": "panel-01-ejaan-betul.jpg",
       "camera": {
         "movement": "zoom-in",
         "zoom": 1.25
@@ -213,14 +206,7 @@
     },
     {
       "id": "panel-05",
-      "panel": "panel-05.jpg",
-      "crop": {
-        "page": "babak-06.jpeg",
-        "left": 423,
-        "top": 757,
-        "width": 403,
-        "height": 357
-      },
+      "panel": "panel-05-ejaan-betul.jpg",
       "camera": {
         "movement": "zoom-out",
         "zoom": 1.2
