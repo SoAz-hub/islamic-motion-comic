@@ -1,24 +1,14 @@
-import {existsSync, globSync, mkdirSync, rmSync, statSync} from "node:fs";
-import {availableParallelism} from "node:os";
+import {mkdirSync, rmSync, statSync} from "node:fs";
 import {join} from "node:path";
-import {bundle} from "@remotion/bundler";
-import {ensureBrowser, renderMedia, selectComposition} from "@remotion/renderer";
+import {renderMedia, selectComposition} from "@remotion/renderer";
 import {parseFile} from "music-metadata";
 import {syncAudio} from "./audio";
 import {checkEpisode} from "./checks";
 import {master} from "./loudness";
+import {prepareRenderer, videoSettings} from "./renderer";
 import {parseArgs, ROOT, run, selectEpisodes} from "./episodes";
 import {buildTimeline} from "../src/utils/timeline";
 import {FPS} from "../src/config";
-
-/** Sesi Claude Code Web sudah ada Chrome sendiri. Di tempat lain, Remotion memuat turunnya. */
-const findBrowser = () => {
-  const chosen =
-    process.env.REMOTION_BROWSER ??
-    globSync("/opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell")[0];
-  if (chosen && !existsSync(chosen)) throw new Error(`REMOTION_BROWSER tidak dijumpai: ${chosen}`);
-  return chosen ?? null;
-};
 
 run(async () => {
   const {flags, names} = parseArgs();
@@ -33,10 +23,7 @@ run(async () => {
       throw new Error(`${id} belum boleh dirender:\n${errors.map((e) => `  - ${e}`).join("\n")}`);
   }
 
-  const browserExecutable = findBrowser();
-  if (!browserExecutable) await ensureBrowser();
-  console.log("Menyediakan projek...");
-  const serveUrl = await bundle({entryPoint: join(ROOT, "src/index.ts"), publicDir: join(ROOT, "public")});
+  const {browserExecutable, serveUrl} = await prepareRenderer();
   mkdirSync(join(ROOT, "renders"), {recursive: true});
 
   for (const id of ids) {
@@ -52,16 +39,8 @@ run(async () => {
         composition,
         browserExecutable,
         outputLocation: raw,
-        codec: "h264",
-        // Warna standard HD supaya kelihatan sama dalam semua pemain dan media sosial.
-        colorSpace: "bt709",
-        pixelFormat: "yuv420p",
-        concurrency: availableParallelism(),
-        crf: preview ? 28 : 18,
-        scale: preview ? 0.5 : 1,
-        jpegQuality: preview ? 75 : 92,
+        ...videoSettings(preview),
         audioBitrate: "192k",
-        timeoutInMilliseconds: 60_000,
         onProgress: ({progress}) => {
           const step = Math.floor(progress * 10) * 10;
           if (step > shown) console.log(`${id}: ${(shown = step)}%`);

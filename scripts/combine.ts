@@ -2,12 +2,19 @@
  * Gabungkan video babak yang sudah dirender menjadi satu video penuh.
  *   npm run combine                        semua babak
  *   npm run combine -- babak-01 babak-02   babak pilihan sahaja
+ *
+ * Muka depan hanya muncul sekali di awal. Bagi babak lain, beberapa saat pertama
+ * dirender semula dengan kad tajuk ringkas, kemudian dicantum dengan video asal.
  */
 import {execFileSync} from "node:child_process";
 import {existsSync, mkdtempSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
-import {parseArgs, run, selectEpisodes} from "./episodes";
+import {renderMedia, selectComposition} from "@remotion/renderer";
+import {FPS} from "../src/config";
+import {buildTimeline} from "../src/utils/timeline";
+import {parseArgs, readEpisode, run, selectEpisodes} from "./episodes";
+import {prepareRenderer, videoSettings} from "./renderer";
 
 const probe = (file: string, stream: string, entry: string) =>
   execFileSync(
@@ -16,9 +23,25 @@ const probe = (file: string, stream: string, entry: string) =>
     {encoding: "utf8"},
   ).trim();
 
+/** Keyframe pertama selepas kad tajuk hilang sepenuhnya: tempat selamat untuk mencantum. */
+const joinPoint = (file: string, after: number) => {
+  const times = execFileSync(
+    "ffprobe",
+    ["-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0", file],
+    {encoding: "utf8", maxBuffer: 1e8},
+  )
+    .split("\n")
+    .filter((line) => line.includes(",K"))
+    .map((line) => Number(line.split(",")[0]));
+  const found = times.find((t) => t >= after);
+  if (found === undefined) throw new Error(`Tiada tempat cantuman dalam ${file}`);
+  return found;
+};
+
 run(async () => {
   const {names} = parseArgs();
-  const files = selectEpisodes(names).map((id) => resolve("renders", `${id}.mp4`));
+  const ids = selectEpisodes(names);
+  const files = ids.map((id) => resolve("renders", `${id}.mp4`));
   const missing = files.filter((f) => !existsSync(f));
   if (missing.length) throw new Error(`Belum dirender:\n  - ${missing.join("\n  - ")}`);
 
@@ -32,10 +55,32 @@ run(async () => {
     // Gambar disalin terus. Audio setiap babak dipadankan tepat dengan panjang
     // gambarnya supaya suara tidak semakin lari dalam babak terkemudian.
     const lengths = files.map((f) => probe(f, "v:0", "duration"));
-    writeFileSync(
-      list,
-      files.map((f, i) => `file '${f.replaceAll("'", "'\\''")}'\nduration ${lengths[i]}`).join("\n"),
-    );
+    const quote = (f: string) => `file '${f.replaceAll("'", "'\\''")}'`;
+    const entries = [`${quote(files[0]!)}\nduration ${lengths[0]}`];
+    if (ids.length > 1) {
+      const {browserExecutable, serveUrl} = await prepareRenderer();
+      for (const [i, id] of ids.entries()) {
+        if (i === 0) continue;
+        const timeline = buildTimeline(readEpisode(id));
+        const cut = joinPoint(files[i]!, timeline.titleDuration / FPS);
+        const opener = join(dir, `${id}.mp4`);
+        const inputProps = {episodeId: id, showCover: false};
+        await renderMedia({
+          serveUrl,
+          browserExecutable,
+          inputProps,
+          composition: await selectComposition({serveUrl, id, inputProps, browserExecutable}),
+          outputLocation: opener,
+          frameRange: [0, Math.round(cut * FPS) - 1],
+          muted: true,
+          ...videoSettings(),
+        });
+        entries.push(`${quote(opener)}\nduration ${cut}`);
+        entries.push(`${quote(files[i]!)}\ninpoint ${cut}\nduration ${Number(lengths[i]) - cut}`);
+        console.log(`✔ Pembuka ${id}`);
+      }
+    }
+    writeFileSync(list, entries.join("\n"));
     const parts = lengths.map((s, i) => `[${i + 1}:a]apad,atrim=0:${s},asetpts=PTS-STARTPTS[a${i}]`);
     const inputs = files.map((_, i) => `[a${i}]`).join("");
     execFileSync("ffmpeg", [

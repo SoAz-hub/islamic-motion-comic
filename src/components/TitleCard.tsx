@@ -1,15 +1,19 @@
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from "remotion";
-import {COLORS, FPS, WIDTH} from "../config";
+import {COLORS, FPS, HEIGHT, WIDTH} from "../config";
 
 const COVER = "intro/cover.jpeg";
 const COVER_TOP = 60;
 const COVER_HEIGHT = (WIDTH * 4) / 3;
 
-/** Intro: gambar muka depan komik, dengan nama babak di bawahnya. */
-export const TitleCard: React.FC<{episode: string; title: string; fadeOutAt: number}> = ({
+/**
+ * Intro: gambar muka depan komik, dengan nama babak di bawahnya.
+ * Jika `background` diberi, muka depan tidak dipaparkan: hanya tajuk di atas gambar itu yang dikaburkan.
+ */
+export const TitleCard: React.FC<{episode: string; title: string; fadeOutAt: number; background?: string}> = ({
   episode,
   title,
   fadeOutAt,
+  background,
 }) => {
   const frame = useCurrentFrame();
   const show = (from: number, seconds = 0.8) =>
@@ -24,33 +28,35 @@ export const TitleCard: React.FC<{episode: string; title: string; fadeOutAt: num
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.navy, overflow: "hidden"}}>
       <Img
-        src={cover}
+        src={background ?? cover}
         style={{
           position: "absolute",
           inset: 0,
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          filter: "blur(36px) brightness(0.4)",
+          filter: background ? "blur(48px) brightness(0.28)" : "blur(36px) brightness(0.4)",
           transform: "scale(1.15)",
         }}
       />
-      <Img
-        src={cover}
-        style={{
-          position: "absolute",
-          left: 0,
-          top: COVER_TOP,
-          width: WIDTH,
-          height: COVER_HEIGHT,
-          maskImage: mask,
-          transform: `scale(${1 + frame * 0.0003})`,
-        }}
-      />
+      {background ? null : (
+        <Img
+          src={cover}
+          style={{
+            position: "absolute",
+            left: 0,
+            top: COVER_TOP,
+            width: WIDTH,
+            height: COVER_HEIGHT,
+            maskImage: mask,
+            transform: `scale(${1 + frame * 0.0003})`,
+          }}
+        />
+      )}
       <div
         style={{
           position: "absolute",
-          top: COVER_TOP + COVER_HEIGHT + 14,
+          top: background ? HEIGHT * 0.41 : COVER_TOP + COVER_HEIGHT + 14,
           left: 70,
           right: 70,
           textAlign: "center",

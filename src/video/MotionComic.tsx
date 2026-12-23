@@ -10,7 +10,10 @@ import {assetUrl, episodes} from "../utils/assets";
 import {buildTimeline} from "../utils/timeline";
 import {FONT} from "./font";
 
-export const MotionComic: React.FC<{episodeId: string}> = ({episodeId}) => {
+export const MotionComic: React.FC<{episodeId: string; showCover?: boolean}> = ({
+  episodeId,
+  showCover = true,
+}) => {
   const frame = useCurrentFrame();
   const episode = episodes.find((e) => e.id === episodeId);
   if (!episode) throw new Error(`Episod tidak dijumpai: ${episodeId}`);
@@ -27,6 +30,7 @@ export const MotionComic: React.FC<{episodeId: string}> = ({episodeId}) => {
           episode={episode.episode}
           title={episode.title}
           fadeOutAt={timeline.scenes[0]!.start - 6}
+          background={showCover ? undefined : assetUrl(episode.id, "panels", episode.scenes[0]!.panel)}
         />
       </Sequence>
       {timeline.scenes.map((timed, i) => {
